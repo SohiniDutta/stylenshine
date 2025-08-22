@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body-block %}
+<section class="section">
+    <div class="container grid" style="grid-template-columns: repeat(12, 1fr);">
+        <div class="card" style="grid-column: span 7;">
+            <div class="pad">
+                <h2>Contact us</h2>
+        
+                <form method="POST" class="c_form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <div style="margin-top:1rem; display:flex; gap:.6rem;">
+                        <button class="btn" type="submit">Send</button>
+                        <button class="btn btn-ghost" type="button" onclick="this.form.reset()">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="card" style="grid-column: span 5;">
+            <div class="pad">
+                <h3>Our office</h3>
+                <p class="note">Kolkata, India</p>
+                <p>Mon To Fri: 10:00 To 18:00 IST</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

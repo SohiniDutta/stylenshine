@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body-block %}
+
+<section class="section">
+    <div class="container">
+        <h2>Your cart</h2>
+        <div class="card">
+            <div class="pad">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for items in cart_items %}
+                        <tr>
+                            <td>{{ items.product.name }}</td>
+                            <td>{{ items.product.price }}</td>
+                            <td class="qty">
+                                <button class="btn btn-ghost" onclick="updateCart({{ items.product_id }},'remove')">-</button>
+                                <input class="input" type="number" value="{{  items.quantity }}" min="1">
+                                <button class="btn btn-ghost" onclick="updateCart({{ items.product_id }},'add')">+</button>
+                            </td>
+                            <td>{{ items.total_price }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% csrf_token %}
+
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:flex-end; gap:1rem; align-items:center; margin-top:1rem;">
+                    <span class="note">Total</span>
+                    <strong style="font-size:1.1rem;">{{ total }}</strong>
+                    {% if total %}
+                     <a class="btn" href="{% url 'checkout' %}">Checkout</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

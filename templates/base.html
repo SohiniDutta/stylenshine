@@ -1,0 +1,158 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home · StylenShine</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body data-page="home">
+    <header class="header">
+        <div class="container nav">
+            <div class="brand">Style<span style="color:var(--accent)">nShine</span></div>
+            <a data-nav="home" href="{% url 'home' %}">Home</a>
+            <a data-nav="about" href="{% url 'about' %}">About</a>
+            <a data-nav="contact" href="{% url 'contact' %}">Contact</a>
+            <div class="spacer"></div>
+
+            {% if user.is_authenticated %}
+            <a data-nav="" href="#">Hello {{ user.first_name }}</a>
+            <a data-nav="logout" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+            <a data-nav="login" href="{% url 'login' %}">Login</a>
+            <a data-nav="signup" href="{% url 'register' %}" class="btn" style="padding:.45rem .8rem;">Sign Up</a>
+            {% endif %}
+            <a data-nav="cart" href="{% url 'viewCart' %}">Cart</a>
+        </div>
+    </header>
+    {% block body-block %}
+    {% endblock %}
+
+
+    <footer class="footer">
+        <div class="container inner">
+            <span class="badge">Ecom Website</span>
+            <span>© 2025 StylenShine. </span>
+        </div>
+    </footer>
+    <script src="{% static 'script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    {% if messages %}
+    <script>
+    {% for message in messages %}
+        Swal.fire({
+            icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+            title: "{{ message|escapejs }}",
+            showConfirmButton: false,
+            timer: 3000
+        });
+    {% endfor %}
+    </script>
+    {% endif %}
+
+    <script>
+        function addCart(proId) {
+
+            $.ajax({
+                url: '/addCart',
+                type: 'POST',
+                data: {
+                    product_id: proId,
+                    quantity: 1,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+
+                },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.status == 200) {
+                        Swal.fire({
+                            icon: "success",
+                            title: response.message,
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                        window.location.href='/viewcart'
+                    }
+                    else {
+                        Swal.fire({
+                            icon: "error",
+                            title: 'Something Went Wrong',
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error(error);
+                }
+            });
+        }
+
+        function updateCart(proId, type) {
+
+            $.ajax({
+                url: '/updateCart',
+                type: 'POST',
+                data: {
+                    product_id: proId,
+                    quantity: 1,
+                    type: type,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.status == 200) {
+                   /*     Swal.fire({
+                            icon: "success",
+                            title: response.message,
+                            showConfirmButton: false,
+                            timer: 2000
+                        });*/
+                        window.location.href = '/viewcart'
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            icon: "error",
+                            title: 'Something Went Wrong',
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(error);
+                }
+            });
+        }
+        function loginFirst() {
+            Swal.fire({
+                icon: "error",
+                title: "Please Login First",
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+    </script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        const stripe = Stripe({{ stripe_publishable_key }}); 
+
+        document.getElementById("checkout-button").addEventListener("click", function () {
+         
+            fetch("/createCheckoutSession", { method: "POST" })  // Backend call
+                .then(response => response.json())
+                .then(session => stripe.redirectToCheckout({ sessionId: session.id }))
+                .then(result => {
+                   
+                    if (result.error) alert(result.error.message);
+                });
+        });
+    </script>
+</body>
+</html>

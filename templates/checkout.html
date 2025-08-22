@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body-block %}
+  <style>
+   
+    .container4 {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .order-summary {
+      background: #f1f3f6;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+    .btn {
+      background: #6fdaca;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    @media (max-width: 768px) {
+      .container4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+
+  <div class="container4">
+    <!-- Checkout Form -->
+    <div>
+      <h2>Billing Details</h2>
+     
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter name" value="{{ user.first_name}} {{ user.last_name}}">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter Email" value="{{ user.email}}">
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" placeholder="Enter Address" value="{{ user.address}}">
+        </div>
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="Enter City">
+        </div>
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="IN">India</option>
+            <option value="US">United States</option>
+           
+            <option value="UK">UK</option>
+            <option value="CA">Canada</option>
+          </select>
+        </div>
+        <h2>Payment</h2>
+        <!-- <div >
+          <button id="checkout-button">Pay with Stripe</button>
+        </div> -->
+     
+        <button type="submit" class="btn" id="checkout-button">Pay Online & Place Order</button>
+ 
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+
+    {% for items in cart_items %}
+      <div class="order-item">
+       <span>{{ items.product.name }}</span>
+       <span>Rs. {{ items.product.price }}</span>
+     </div>
+     {% endfor %}
+      <div class="total">
+        <span>Total</span>
+        <span>Rs. {{ total }}</span>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+

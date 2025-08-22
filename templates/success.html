@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body-block %}
+<style>
+
+    .container4 {
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+
+
+    @media (max-width: 768px) {
+        .container4 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<div class="container4">
+   <h4>THANK YOU</h4>
+</div>
+
+{% endblock %}
+
